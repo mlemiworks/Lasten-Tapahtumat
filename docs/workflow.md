@@ -16,7 +16,7 @@ Everything else with a number is a **target**: line counts, criteria counts, que
 | Phase | Skill | Ends when |
 |---|---|---|
 | Quick fix | `/sdd-quick <F#>` | fix verified, staged, review packet written |
-| Intake, spec, baseline | `/sdd-start <F# or request>` | spec approved, Before column filled |
+| Intake, spec, baseline | `/sdd-start <F#, R#, next or request>` | spec approved, Before column filled |
 | Design (Standard, Heavy) | `/sdd-design` | every criterion traces to a design section and a step |
 | Implement, per step | `/sdd-step <S#>` | step verified, staged, review packet written |
 | Review, per commit | `/sdd-review` | verdict recorded; I approve the commit |
@@ -45,7 +45,7 @@ The gate covers Claude's commits only. Merges, and verdicts or commits I make in
 | Criteria target | none | ~12 | ~15 | ~20 |
 | Safety net | the fix's own check | baseline | + characterization tests | + rollback rehearsed |
 The highest matching trigger wins. Results tables and the spec's Notes section don't count toward size targets. Changing tier is a decision.
-Quick: I name the finding (`/sdd-quick F12`), Claude Code checks the triggers and stops if any fails (then the change is Light or higher). Commit `<type>(F<n>): <message>`; review id `F<n>`, or `Q-<slug>` without a finding. `/sdd-review` judges a Quick commit against its message and the finding.
+Quick: I name the finding (`/sdd-quick F12`) or a roadmap item (`R3`, which uses its F# as the id), Claude Code checks the triggers and stops if any fails (then the change is Light or higher). Commit `<type>(F<n>): <message>`; review id `F<n>`, or `Q-<slug>` without a finding. `/sdd-review` judges a Quick commit against its message and the finding.
 Light: the spec uses checks as a list, Before/After as one line per cell, and I approve the spec and the commit only (plus any decision).
 
 ## Criteria
@@ -58,7 +58,7 @@ Defaults: where a sensible default exists and the stakes are low (naming, format
 When implementation shows the spec, design or plan is wrong: stop, report the deviation, change the documents first (spec, then design, then plan, tagged with the D#), then the code.
 
 ## Naming
-Change folders `docs/changes/NN-slug/`. Branches `<chore|fix|feat>/NN-slug`. Commits `<type>(CNN-Sn): <message>`, Quick `<type>(F<n>): <message>`. Project IDs: C change, D decision, F finding, Q open question. Change-local IDs: A criterion, S step (outside the change, write C03-A2). IDs are never reused.
+Change folders `docs/changes/NN-slug/`. Branches `<chore|fix|feat>/NN-slug`. Commits `<type>(CNN-Sn): <message>`, Quick `<type>(F<n>): <message>`. Project IDs: C change, D decision, F finding, Q open question, R roadmap item (`docs/roadmap.md`, git-ignored, D17). Change-local IDs: A criterion, S step (outside the change, write C03-A2). IDs are never reused.
 
 ## Notifications
 A Notification hook (`.claude/hooks/notify.ps1`, set in `.claude/settings.json`) shows a Windows toast and plays a sound whenever Claude Code waits for my input or a permission.

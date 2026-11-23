@@ -17,7 +17,7 @@ Plus one line each in findings.md (mark F<n> resolved) and progress.md. Review i
 # C<NN>: <title>
 Tier: Light | Standard | Heavy · Status: draft | in progress | done · Decisions: <D#, ...>
 
-## Context          (target ~5 lines) what changes, why, who is affected, references
+## Context          (target ~5 lines) what changes, why, who is affected, references (the R# from docs/roadmap.md, if any)
 ## Current behavior (target: Light 3, Standard 10 lines; Heavy: design.md As-is)
 ## Scope            In / Out, one reason per Out item; findings by F#; assumptions
 ## Must not change  docs/must-not-change.md + change-specific items

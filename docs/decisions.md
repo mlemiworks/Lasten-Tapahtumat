@@ -41,3 +41,9 @@ D16: Adopt workflow v4: a Quick tier, sizes and counts as targets, leaner docs.
      Why: the process cost the same for a one-line fix as for a docs change, and v3 limits produced trimming work with no value. C01-C02 followed guide v2, C03-C08 v3.x; v4 applies from C09.
      Trade-off: targets can be overrun without a trigger; the hard-rule list and the 1.5x summary rule are the only brake.
      Affects: docs/workflow.md, templates.md, all skills (model frontmatter, no step 0, summaries, sdd-quick), CLAUDE.md, progress.md, findings.md, open-questions.md (S2).
+
+D17: Add docs/roadmap.md, an ordered queue of planned features with ID prefix R. The file is git-ignored.
+     Refines: D5 (working documents are committed); roadmap.md is the exception, like process-notes.md.
+     Why: findings.md is an unordered backlog of issues; planned work needs an order the skills can read ("next" = top open item).
+     Trade-off: no history and no copy on a fresh clone; skills skip the roadmap when the file is missing.
+     Affects: docs/roadmap.md, .gitignore, workflow.md (Naming, phases), CLAUDE.md, sdd-start, sdd-close, sdd-quick, sdd-step, templates.md.

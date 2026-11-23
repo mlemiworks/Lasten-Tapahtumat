@@ -2,7 +2,7 @@
 
 ## Current state
 
-- Last closed change: C09 (workflow v4, Quick tier), branch `chore/09-workflow-v4`: S1 ce404da, S2 in the close commit; not yet fast-forwarded into portfolio. Before it: C08 (lint ignores, codebase map).
+- Last closed change: C10 (roadmap.md, git-ignored, R prefix, D17), branch `chore/10-roadmap`, S1 in the close commit; not yet fast-forwarded into portfolio. Before it: C09 (workflow v4, Quick tier; in portfolio as 6cc52d0) and C08 (lint ignores, codebase map).
 - Branch `portfolio` is the deployed demo; all changes merge there by fast-forward. Lint baseline 8 (5 errors, 3 warnings), build 0, tsc 0.
 - Backlog: `docs/findings.md` (30 open, F1–F39), `docs/open-questions.md` (Q1 open).
 - Next: fast-forward C09 into portfolio, then pick a change from findings.md (high value: F13, F20, F26). Quick tier (`/sdd-quick`) fits the small S-size ones.
@@ -15,6 +15,25 @@
 - C04: error pages and 5 s DB connect timeout (D14), A13 pass on Render; code 4872c79, docs 7989ed9, close b99ba9e (`docs/changes/04-error-pages/`).
 - C05: Playwright e2e suite (26 + 3 tests), A1 accepted on the last 3 of 4 runs; code 387c5bd, 0ad29b1, 3f556ab, close 07461a4 (`docs/changes/05-e2e-tests/`).
 - C06: flaky locator fix, 7 bare action locators use `visibleTestId`, 61 of 61 repeats green; code bd7e4da, validate 6eb21d7, close 2f0d770 (`docs/changes/06-flaky-locator/`).
+
+## C10: roadmap, an ordered queue of planned features (`docs/changes/10-roadmap/`): complete
+
+Branch: `chore/10-roadmap`
+Tier: Light. Decisions: D17 (`docs/decisions.md`, approved).
+
+### Done
+
+- Start: `portfolio` already contained the C09 close commit 6cc52d0 (in sync with origin), so C09 is fast-forwarded. Branch from portfolio, spec written. Intake Q1–Q3 took defaults (sdd-step's last Light step moves the R item; Quick writes "→ F<n>"; only I edit Open). Added at approval: `docs/roadmap.md` is git-ignored like process-notes.md, so the skills skip the roadmap when the file is missing; D17 records the exception to D5.
+- Start: Before filled: A1–A5 fail (no roadmap.md, 0 R/roadmap matches, no D17); A6–A9 pass (0 change-folder refs, 15 Working rules, 1 changed file, build 0, tsc 0, lint 8). No manual criteria.
+
+- S1: `docs/roadmap.md` created locally and git-ignored (`.gitignore`, `docs/roadmap.md` is not in the diff); workflow.md (Naming, phases row, Quick line), CLAUDE.md (Working documents, ID prefixes, definition line), templates.md Context, sdd-start (R#, next, missing file stops), sdd-close, sdd-quick, sdd-step (move to Done, one-line order question, skipped when the file is missing); D17 appended. A1–A9 After filled, all pass; build 0, tsc 0, lint 8 (5 errors, 3 warnings).
+- S1: local choices: roadmap.md has a one-paragraph format note; sdd-quick takes R<n> and uses its referenced F# as the id, else Q-<slug>; workflow.md Quick line mentions R<n>.
+- Close: CLAUDE.md current change set to none. The roadmap starts empty, so no R item is delivered. Living docs: codebase-map.md and must-not-change.md untouched and still current; no deploy, no migration. C10 is the first closed change since the last process edit (C09, workflow v4), so no process edits proposed; process questions are optional and unanswered.
+- Close: fast-forward into portfolio is yours after the commit; record the hash then.
+
+### Next
+
+- Fast-forward `chore/10-roadmap` into portfolio, then fill `docs/roadmap.md` (yours, only you edit Open) and use `/sdd-start next`.
 
 ## C09: workflow v4, a Quick tier and leaner docs (`docs/changes/09-workflow-v4/`): complete
 
