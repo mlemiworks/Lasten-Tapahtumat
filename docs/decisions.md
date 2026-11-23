@@ -47,3 +47,9 @@ D17: Add docs/roadmap.md, an ordered queue of planned features with ID prefix R.
      Why: findings.md is an unordered backlog of issues; planned work needs an order the skills can read ("next" = top open item).
      Trade-off: no history and no copy on a fresh clone; skills skip the roadmap when the file is missing.
      Affects: docs/roadmap.md, .gitignore, workflow.md (Naming, phases), CLAUDE.md, sdd-start, sdd-close, sdd-quick, sdd-step, templates.md.
+
+D18: Narrow C10 criterion A6 to .claude/skills (was: skills and CLAUDE.md).
+     Refines: C10 spec A6 (acceptance criterion changed after close).
+     Why: the check was always a grep in .claude/skills, so it never covered CLAUDE.md. CLAUDE.md:13 keeps the C01 folder name on purpose, as an example of the per-change decisions.md.
+     Trade-off: A6 now promises less than its first wording. A change-folder reference in CLAUDE.md is not caught by this criterion.
+     Affects: docs/changes/10-roadmap/spec.md (A6, tagged D18).
