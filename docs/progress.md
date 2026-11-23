@@ -2,10 +2,10 @@
 
 ## Current state
 
-- Last closed change: C10 (roadmap.md, git-ignored, R prefix, D17), branch `chore/10-roadmap`, S1 in the close commit; not yet fast-forwarded into portfolio. Before it: C09 (workflow v4, Quick tier; in portfolio as 6cc52d0) and C08 (lint ignores, codebase map).
+- Last closed change: C10 (roadmap.md, git-ignored, R prefix, D17), branch `chore/10-roadmap`, S1 in the close commit; in portfolio as 935871f (close) and aa5bb88 (post-close fix, D18). Before it: C09 (workflow v4, Quick tier; in portfolio as 6cc52d0) and C08 (lint ignores, codebase map).
 - Branch `portfolio` is the deployed demo; all changes merge there by fast-forward. Lint baseline 8 (5 errors, 3 warnings), build 0, tsc 0.
 - Backlog: `docs/findings.md` (30 open, F1–F39), `docs/open-questions.md` (Q1 open).
-- Next: fast-forward C10 into portfolio, then `/sdd-start next` or pick a change from findings.md (high value: F13, F20, F26). Quick tier (`/sdd-quick`) fits the small S-size ones.
+- Next: fill `docs/roadmap.md`, then `/sdd-start next` or pick a change from findings.md (high value: F13, F20, F26). Quick tier (`/sdd-quick`) fits the small S-size ones.
 
 ## Earlier changes (C01–C06)
 
@@ -29,12 +29,12 @@ Tier: Light. Decisions: D17, D18 (`docs/decisions.md`, approved).
 - S1: `docs/roadmap.md` created locally and git-ignored (`.gitignore`, `docs/roadmap.md` is not in the diff); workflow.md (Naming, phases row, Quick line), CLAUDE.md (Working documents, ID prefixes, definition line), templates.md Context, sdd-start (R#, next, missing file stops), sdd-close, sdd-quick, sdd-step (move to Done, one-line order question, skipped when the file is missing); D17 appended. A1–A9 After filled, all pass; build 0, tsc 0, lint 8 (5 errors, 3 warnings).
 - S1: local choices: roadmap.md has a one-paragraph format note; sdd-quick takes R<n> and uses its referenced F# as the id, else Q-<slug>; workflow.md Quick line mentions R<n>.
 - Close: CLAUDE.md current change set to none. The roadmap starts empty, so no R item is delivered. Living docs: codebase-map.md and must-not-change.md untouched and still current; no deploy, no migration. C10 is the first closed change since the last process edit (C09, workflow v4), so no process edits proposed; process questions are optional and unanswered.
-- Close: fast-forward into portfolio is yours after the commit; record the hash then.
+- Close: fast-forwarded into portfolio (local, pushed): 935871f (close), aa5bb88 (post-close fix).
 - Post-close: spec A6 reworded from "skills and CLAUDE.md" to "skills" (D18). The grep only ever covered .claude/skills, and CLAUDE.md:13 keeps its C01 example on purpose. The "Next" line in Current state now names C10, not C09.
 
 ### Next
 
-- Fast-forward `chore/10-roadmap` into portfolio, then fill `docs/roadmap.md` (yours, only you edit Open) and use `/sdd-start next`.
+- Fill `docs/roadmap.md` (yours, only you edit Open) and use `/sdd-start next`.
 
 ## C09: workflow v4, a Quick tier and leaner docs (`docs/changes/09-workflow-v4/`): complete
 
