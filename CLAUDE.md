@@ -7,7 +7,7 @@ Guidance for Claude Code when working in this repository (Lasten tapahtumat, a N
 All in `docs/` (see decisions D5, D11, D12):
 
 - `docs/workflow.md` (v4): the method: phases, skills, commit gate, rigor tiers (Quick, Light, Standard, Heavy), hard rules vs targets, criteria format, decision threshold, naming.
-- `docs/changes/<NN-slug>/`: spec.md (and design.md and plan.md when present) and decisions.md for one change. **The current change is: none (C10 closed).**
+- `docs/changes/<NN-slug>/`: spec.md (and design.md and plan.md when present) and decisions.md for one change. **The current change is: none (C11 closed).**
 - Decision logs (D10). IDs are one sequence across all files: check every decisions.md for the next free number. Append only; mark superseded entries, never delete them.
   - `docs/decisions.md`: project-wide decisions (D1, D5, D10, ...).
   - `docs/changes/<NN-slug>/decisions.md`: decisions for that change only (C01: `docs/changes/01-security-patch/decisions.md`, D2–D4, D6–D9).
@@ -18,7 +18,7 @@ All in `docs/` (see decisions D5, D11, D12):
 - `docs/open-questions.md`
 - `docs/roadmap.md`: ordered queue of planned features (R items, top open item is next). Git-ignored (D17), so it is never staged and may be missing on a fresh clone.
 
-Procedures are project skills in `.claude/skills/`, invoked only by me: `/sdd-quick` (Quick tier: one small finding, no change folder), `/sdd-start`, `/sdd-design`, `/sdd-step`, `/sdd-review`, `/sdd-validate`, `/sdd-close`. Each sets its own `model:` and ends with a summary for me (target 5 lines). Light changes validate and close inside the last step's commit. Templates, including the Quick commit message and the review packet: `.claude/skills/sdd-start/templates.md`.
+Procedures are project skills in `.claude/skills/`, invoked only by me: `/sdd-quick` (Quick tier: one small finding, no change folder), `/sdd-start`, `/sdd-design`, `/sdd-step`, `/sdd-recap` (optional, after `/sdd-step`: explains a change for learning, writes to git-ignored `docs/learning/`), `/sdd-review`, `/sdd-validate`, `/sdd-close`. Each sets its own `model:` and ends with a summary for me (target 5 lines). Light changes validate and close inside the last step's commit. Templates, including the Quick commit message and the review packet: `.claude/skills/sdd-start/templates.md`.
 
 ID prefixes: C change, D decision (global), F finding, Q open question, R roadmap item (global, never reused), A criterion and S step (A and S are local to a change; outside it write C01-A3).
 

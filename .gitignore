@@ -51,6 +51,7 @@ next-env.d.ts
 
 # private learning notes (D5: planning docs are public)
 /docs/process-notes.md
+/docs/learning/
 # private priority queue (D17)
 /docs/roadmap.md
 .claude/settings.local.json

@@ -17,3 +17,4 @@ Rules: ${CLAUDE_PROJECT_DIR}/docs/workflow.md. Packet template: ${CLAUDE_PROJECT
 6. Update docs/progress.md. Stage exactly the step's files, docs included, with git add <paths>; never git add -A.
 7. Write the review packet to .claude/state/review-packet.md and show it.
 8. Finish with the summary from templates.md (target ≤ 5 lines: done, result, what I do). Next: I run /sdd-review.
+   If the step changed src/, prisma/ or tests/, add the line "Recap: /sdd-recap" (optional).

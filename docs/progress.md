@@ -2,7 +2,7 @@
 
 ## Current state
 
-- Last closed change: C10 (roadmap.md, git-ignored, R prefix, D17), branch `chore/10-roadmap`, S1 in the close commit; in portfolio as 935871f (close) and aa5bb88 (post-close fix, D18). Before it: C09 (workflow v4, Quick tier; in portfolio as 6cc52d0) and C08 (lint ignores, codebase map).
+- Last closed change: C11 (sdd-recap, optional learner skill; A11 manual, mine), branch `chore/11-sdd-recap`, S1 in the close commit. Before it: C10 (roadmap.md, git-ignored, R prefix, D17), branch `chore/10-roadmap`, S1 in the close commit; in portfolio as 935871f (close) and aa5bb88 (post-close fix, D18). Before it: C09 (workflow v4, Quick tier; in portfolio as 6cc52d0) and C08 (lint ignores, codebase map).
 - Branch `portfolio` is the deployed demo; all changes merge there by fast-forward. Lint baseline 8 (5 errors, 3 warnings), build 0, tsc 0.
 - Backlog: `docs/findings.md` (30 open, F1–F39), `docs/open-questions.md` (Q1 open).
 - Next: fill `docs/roadmap.md`, then `/sdd-start next` or pick a change from findings.md (high value: F13, F20, F26). Quick tier (`/sdd-quick`) fits the small S-size ones.
@@ -15,6 +15,19 @@
 - C04: error pages and 5 s DB connect timeout (D14), A13 pass on Render; code 4872c79, docs 7989ed9, close b99ba9e (`docs/changes/04-error-pages/`).
 - C05: Playwright e2e suite (26 + 3 tests), A1 accepted on the last 3 of 4 runs; code 387c5bd, 0ad29b1, 3f556ab, close 07461a4 (`docs/changes/05-e2e-tests/`).
 - C06: flaky locator fix, 7 bare action locators use `visibleTestId`, 61 of 61 repeats green; code bd7e4da, validate 6eb21d7, close 2f0d770 (`docs/changes/06-flaky-locator/`).
+
+## C11: sdd-recap, a learner's explanation of a change (`docs/changes/11-sdd-recap/`): complete (A11 waits for me)
+
+Branch: `chore/11-sdd-recap`
+Tier: Light. Decisions: none.
+
+### Done
+
+- Start: branch from portfolio, spec written. Intake took defaults (agent general-purpose because it writes under docs/learning/; F39 left as a finding; no workflow version raise). Before filled: A1–A7 fail (no skill, 0 matches, not ignored); A8–A10 pass (15 bullets, 0 changed files, build 0, tsc 0, lint 8). A11 is manual (mine, after S1).
+
+### Next
+
+- `/sdd-step S1` (validate and close in the same commit).
 
 ## C10: roadmap, an ordered queue of planned features (`docs/changes/10-roadmap/`): complete
 

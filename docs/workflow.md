@@ -19,6 +19,7 @@ Everything else with a number is a **target**: line counts, criteria counts, que
 | Intake, spec, baseline | `/sdd-start <F#, R#, next or request>` | spec approved, Before column filled |
 | Design (Standard, Heavy) | `/sdd-design` | every criterion traces to a design section and a step |
 | Implement, per step | `/sdd-step <S#>` | step verified, staged, review packet written |
+| Recap (optional) | `/sdd-recap [commit, C<NN> or F<n>]` | recap written to git-ignored `docs/learning/` |
 | Review, per commit | `/sdd-review` | verdict recorded; I approve the commit |
 | Validate | `/sdd-validate` | After filled; every difference matches or is decided |
 | Deploy | me | live checks pass, or rollback done |
@@ -27,7 +28,7 @@ Light changes: `/sdd-start`, then one `/sdd-step` for the whole plan unless the 
 Every skill ends with a summary for me (target ≤ 5 lines): what is done, the result, what I must decide or do.
 
 ## Models
-Each skill sets `model:` in its frontmatter (start, design, review: Opus; quick, step, validate, close: Sonnet). The override lasts one turn only (code.claude.com/docs/en/skills, frontmatter table, `model` row), so for skills that wait for my reply (start, design, step) I set `/model` first when it matters. Skills no longer check the model.
+Each skill sets `model:` in its frontmatter (start, design, review: Opus; quick, step, recap, validate, close: Sonnet; `/sdd-recap` is optional, after `/sdd-step`). The override lasts one turn only (code.claude.com/docs/en/skills, frontmatter table, `model` row), so for skills that wait for my reply (start, design, step) I set `/model` first when it matters. Skills no longer check the model.
 
 ## Commit gate
 1. `/sdd-review` records a verdict tied to the hash of the staged diff (`.claude/state/review.json`).
