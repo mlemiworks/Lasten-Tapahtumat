@@ -2,7 +2,7 @@
 
 ## Current state
 
-- Last closed change: C11 (sdd-recap, optional learner skill; A11 manual, mine), branch `chore/11-sdd-recap`, S1 in the close commit; in portfolio as 94fcb53 (fast-forward, local). Before it: C10 (roadmap.md, git-ignored, R prefix, D17), branch `chore/10-roadmap`, S1 in the close commit; in portfolio as 935871f (close) and aa5bb88 (post-close fix, D18). Before it: C09 (workflow v4, Quick tier; in portfolio as 6cc52d0) and C08 (lint ignores, codebase map).
+- Last closed change: C11 (sdd-recap, optional learner skill; A11 manual, mine), branch `chore/11-sdd-recap`, S1 in the close commit; in portfolio as 94fcb53 (close) and 294ec2f (post-close record). Before it: C10 (roadmap.md, git-ignored, R prefix, D17), branch `chore/10-roadmap`, S1 in the close commit; in portfolio as 935871f (close) and aa5bb88 (post-close fix, D18). Before it: C09 (workflow v4, Quick tier; in portfolio as 6cc52d0) and C08 (lint ignores, codebase map).
 - Branch `portfolio` is the deployed demo; all changes merge there by fast-forward. Lint baseline 8 (5 errors, 3 warnings), build 0, tsc 0.
 - Backlog: `docs/findings.md` (30 open, F1–F39), `docs/open-questions.md` (Q1 open).
 - Next: fill `docs/roadmap.md`, then `/sdd-start next` or pick a change from findings.md (high value: F13, F20, F26). Quick tier (`/sdd-quick`) fits the small S-size ones.
@@ -26,7 +26,7 @@ Tier: Light. Decisions: none.
 - Start: branch from portfolio, spec written. Intake took defaults (agent general-purpose because it writes under docs/learning/; F39 left as a finding; no workflow version raise). Before filled: A1–A7 fail (no skill, 0 matches, not ignored); A8–A10 pass (15 bullets, 0 changed files, build 0, tsc 0, lint 8). A11 is manual (mine, after S1).
 - S1: `.claude/skills/sdd-recap/SKILL.md` (new: 4 argument forms and stop rule, 6 sections, audience and glossary rules, saves to git-ignored `docs/learning/`); one conditional Recap line under step 8 of sdd-step; `/docs/learning/` in `.gitignore`; workflow.md phases row and Models line (no version raise); CLAUDE.md lists `/sdd-recap`. A1–A10 After filled, all pass; build 0, tsc 0, lint 8 (5 errors, 3 warnings). A11 is manual and still mine.
 - Close: CLAUDE.md current change set to none. Living docs: codebase-map.md and must-not-change.md untouched and still current; no deploy, no migration.
-- Close: fast-forwarded into portfolio (local, not pushed): 94fcb53.
+- Close: fast-forwarded into portfolio (local, pushed): 94fcb53 (close), 294ec2f (post-close record).
 
 ### Next
 
