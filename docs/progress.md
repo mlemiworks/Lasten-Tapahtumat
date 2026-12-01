@@ -2,10 +2,10 @@
 
 ## Current state
 
-- Last closed change: C11 (sdd-recap, optional learner skill; A11 manual, mine), branch `chore/11-sdd-recap`, S1 in the close commit; in portfolio as 94fcb53 (close) and 294ec2f (post-close record). Before it: C10 (roadmap.md, git-ignored, R prefix, D17), branch `chore/10-roadmap`, S1 in the close commit; in portfolio as 935871f (close) and aa5bb88 (post-close fix, D18). Before it: C09 (workflow v4, Quick tier; in portfolio as 6cc52d0) and C08 (lint ignores, codebase map).
+- Last closed change: C12 (package updates, audit 30 to 0, Dependabot; A10 manual, mine), branch `chore/12-package-updates`, S1 in the close commit. Before it: C11 (sdd-recap, optional learner skill; A11 manual, mine), branch `chore/11-sdd-recap`, S1 in the close commit; in portfolio as 94fcb53 (close) and 294ec2f (post-close record). Before it: C10 (roadmap.md, git-ignored, R prefix, D17), branch `chore/10-roadmap`, S1 in the close commit; in portfolio as 935871f (close) and aa5bb88 (post-close fix, D18). Before it: C09 (workflow v4, Quick tier; in portfolio as 6cc52d0) and C08 (lint ignores, codebase map).
 - Branch `portfolio` is the deployed demo; all changes merge there by fast-forward. Lint baseline 8 (5 errors, 3 warnings), build 0, tsc 0.
-- Backlog: `docs/findings.md` (30 open, F1–F39), `docs/open-questions.md` (Q1 open).
-- Next: fill `docs/roadmap.md`, then `/sdd-start next` or pick a change from findings.md (high value: F13, F20, F26). Quick tier (`/sdd-quick`) fits the small S-size ones.
+- Backlog: `docs/findings.md` (34 open, F1–F45), `docs/open-questions.md` (Q1 open).
+- Next: fast-forward C12 into portfolio and deploy, run A10 on Render, then `/sdd-start next` (R2 is the top open item).
 
 ## Earlier changes (C01–C06)
 
@@ -15,6 +15,24 @@
 - C04: error pages and 5 s DB connect timeout (D14), A13 pass on Render; code 4872c79, docs 7989ed9, close b99ba9e (`docs/changes/04-error-pages/`).
 - C05: Playwright e2e suite (26 + 3 tests), A1 accepted on the last 3 of 4 runs; code 387c5bd, 0ad29b1, 3f556ab, close 07461a4 (`docs/changes/05-e2e-tests/`).
 - C06: flaky locator fix, 7 bare action locators use `visibleTestId`, 61 of 61 repeats green; code bd7e4da, validate 6eb21d7, close 2f0d770 (`docs/changes/06-flaky-locator/`).
+
+## C12: Package updates and security check (`docs/changes/12-package-updates/`): complete (A10 waits for me)
+
+Branch: `chore/12-package-updates`
+Tier: Light. Decisions: D19 (`docs/changes/12-package-updates/decisions.md`, approved). Roadmap: R1 (F13, F12).
+
+### Done
+
+- Start: branch from portfolio, spec written. Intake took defaults (majors out; react 19.3.1; `npm update` then plain `npm audit fix`; Dependabot in scope; live check is mine). Before: A1–A4, A8 as in the spec (audit 30, outdated 24, no dependabot.yml); A5 and A6 pass (build 0, tsc 0, lint 8); A7 first failed (dev database rejected the connection, 0 of 42 ran); after I fixed the dev database it passes: 39 + 3, exit 0. Manual: A9, A10.
+
+- S1: next 16.4.6, eslint-config-next 16.4.6, react and react-dom 19.3.1 pinned exact; `npm update` and plain `npm audit fix` (run by me, the auto-mode classifier denied them for Claude); `.github/dependabot.yml` (npm and github-actions, weekly, portfolio, minor and patch grouped). Three high advisories remained (prisma → @prisma/config → effect 3.20.0); D19 adds an `overrides` entry `effect` 3.22.5. Audit 30 to 0.
+- S1: A1–A9, A11 After filled, all pass: audit 0; outdated 5 rows, all out of scope; build 0, tsc 0, lint 8 (5 errors, 3 warnings); e2e 39 + 3, exit 0; `prisma generate` and `migrate status` ok. A9: 10 advisories on the Next.js, React and Auth.js pages read, none affects the new versions (Notes in the spec). A10 is manual and still mine.
+- S1: local choices: Dependabot groups minor and patch per ecosystem; F12 and F13 resolved; new findings F40 (remove the override) and F41–F45 (eslint 10, typescript 7, prisma 8 rc, @types/node 26, playwright 1.65).
+- Close: CLAUDE.md current change set to none. Living docs: codebase-map.md and must-not-change.md untouched and still current (`reset.yml` no diff); no migration. Deploy is mine (A10).
+
+### Next
+
+- Fast-forward `chore/12-package-updates` into portfolio, deploy, run A10 on Render (home page, event page, login, event creation), then `/sdd-start next`.
 
 ## C11: sdd-recap, a learner's explanation of a change (`docs/changes/11-sdd-recap/`): complete (A11 waits for me)
 

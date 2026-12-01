@@ -16,10 +16,6 @@ Backlog of known issues. Format: `F#: summary · size: S|M|L · value: low|mediu
 
 - F9: When a user logs in and clicks on create event, nothing happens. But when refressing the page and clicking on it again, it works. This doesnt always happen, but should be looked into. · size: M · value: medium
 
-- F12: consider Dependabot or a similar tool for security update alerts. · size: S · value: medium
-
-- F13: npm audit after Change 01 (next 16.3.8, react 19.2.8): 18 advisories remain, none in next/react (1 critical, 10 high, 5 moderate, 2 low). Top-level packages they come through: prisma/@prisma/client, next-auth, eslint, eslint-config-next, tsx, @supabase/supabase-js. Review in a separate change. · size: L · value: high
-
 - F16: review-gate.mjs exits 0 (lets the call through) when its hook input is not valid JSON (`.claude/hooks/review-gate.mjs:77`). The C03 spec's "internal errors on a commit block" only covers errors after a commit is detected. Found by /sdd-review in C03-S4. · size: S · value: medium
 
 - F17: a shell command can still write `.claude/state/review.json`; the deny rule in `.claude/settings.json` covers only Edit. Consider a Write deny rule and a hook check for the path. C03-A6 did not test a shell write. Found by /sdd-review in C03-S4. · size: S · value: medium
@@ -64,6 +60,18 @@ Backlog of known issues. Format: `F#: summary · size: S|M|L · value: low|mediu
 
 - F39: the hard-rules list in `docs/workflow.md` (line 7) doesn't name explicit staging (no `-a`, `--amend`, `git add -A`) or the `npm audit fix --force` ban; CLAUDE.md still states both. Add them to the list when workflow.md is next edited. Found in C09-S1 review. · size: S · value: low
 
+- F40: `package.json` has an `overrides` entry `effect` 3.22.5 (D19) because @prisma/config 7.10.1 pins effect 3.20.0 (ReDoS, GHSA-7589-6fvf-x4pw). Remove the override and run `npm audit` when a Prisma release ships a fixed @prisma/config. Found in C12-S1. · size: S · value: medium
+
+- F41: eslint 9.39.5 is deprecated (npm warns) and eslint 10 is out. A major with no advisory against 9, so left out of C12. Found in C12-S1. · size: M · value: low
+
+- F42: typescript 7 is out (we are on 5.9). A major with no advisory against 5.9, so left out of C12. Found in C12-S1. · size: M · value: low
+
+- F43: prisma 8 is still a release candidate (8.0.0-rc.36); we are on 7.10.1. Revisit when 8 is stable. Left out of C12. Found in C12-S1. · size: L · value: medium
+
+- F44: @types/node 26 is out (we are on 20). A major with no advisory against 20, so left out of C12. Found in C12-S1. · size: S · value: low
+
+- F45: @playwright/test is exact-pinned at 1.63.0; 1.65.1 is out. No advisory, so left out of C12. Found in C12-S1. · size: S · value: low
+
 ## Archive
 
 Resolved. Text unchanged, no size or value.
@@ -85,3 +93,7 @@ Resolved. Text unchanged, no size or value.
 - F18: docs/codebase-map.md is a pasted exploration transcript: it opens with chat preamble ("I didn't modify any files..."), several table cells and lines are cut off mid-word ("iltering", "Maeather", "Iase Storage"), and section 1 still describes the outer Eventsforkids/ folder. Rewrite it from the code. Seen during C03 close. Resolved by C08 (rewritten from the code in C08-S3).
 
 - F24: `npm run test:e2e` run 1 of 4 in C05 validate failed in `browse.spec.ts:52` ("a 10th event adds page 2"): `getByTestId('page-button-2')` matched 2 elements (strict mode violation). Same dev-mode streaming duplicate as in C05-S3, but this locator does not count `:visible` elements like the other tests do. Fix the locator in a later change (tests are not modified inside C05 validate). Found in C05 validate (A1). Resolved by C06-S2: the 7 bare action locators listed in C06 use `visibleTestId`; the hidden duplicate itself is not investigated.
+
+- F12: consider Dependabot or a similar tool for security update alerts. Resolved by C12 (.github/dependabot.yml added in C12-S1).
+
+- F13: npm audit after Change 01 (next 16.3.8, react 19.2.8): 18 advisories remain, none in next/react (1 critical, 10 high, 5 moderate, 2 low). Top-level packages they come through: prisma/@prisma/client, next-auth, eslint, eslint-config-next, tsx, @supabase/supabase-js. Review in a separate change. Resolved by C12 (audit 30 to 0: plain `npm audit fix` plus the effect override, D19).
